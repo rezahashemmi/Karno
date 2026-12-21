@@ -5,7 +5,7 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.icu.util.PersianCalendar
+import com.ibm.icu.util.PersianCalendar
 import org.json.JSONArray
 
 /** Restores pending local reminders after the device restarts. */
