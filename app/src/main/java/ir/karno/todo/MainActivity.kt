@@ -576,7 +576,7 @@ private fun loadTasks(prefs: android.content.SharedPreferences): List<KarnoTask>
 
 private fun todayPlaceholder(): String = jalaliToday()
 private fun jalaliWeekStart(date: String): String = try {
-    val p = date.split("/").map { it.toInt() }
+    val p = Regex("/").split(date).map { it.toInt() }
     val pc = PersianCalendar().apply { clear(); set(PersianCalendar.YEAR,p[0]); set(PersianCalendar.MONTH,p[1]-1); set(PersianCalendar.DAY_OF_MONTH,p[2]) }
     val offset = pc.get(PersianCalendar.DAY_OF_WEEK) % 7
     pc.add(PersianCalendar.DAY_OF_MONTH, -offset)
@@ -591,17 +591,17 @@ private fun normalizeDateOrNull(value: String): String? = try {
     }
 } catch (_: Exception) { null }
 private fun shiftJalaliDate(date: String, delta: Int): String = try {
-    val p = date.split("/").map { it.toInt() }
+    val p = Regex("/").split(date).map { it.toInt() }
     val pc = PersianCalendar().apply { clear(); set(PersianCalendar.YEAR,p[0]); set(PersianCalendar.MONTH,p[1]-1); set(PersianCalendar.DAY_OF_MONTH,p[2]); add(PersianCalendar.DAY_OF_MONTH,delta) }
     "%04d/%02d/%02d".format(pc.get(PersianCalendar.YEAR), pc.get(PersianCalendar.MONTH)+1, pc.get(PersianCalendar.DAY_OF_MONTH))
 } catch (_: Exception) { date }
 private fun shiftJalaliMonth(month: String, delta: Int): String = try {
-    val p = month.split("/").map { it.toInt() }
+    val p = Regex("/").split(date).map { it.toInt() }
     val pc = PersianCalendar().apply { clear(); set(PersianCalendar.YEAR, p[0]); set(PersianCalendar.MONTH, p[1] - 1); set(PersianCalendar.DAY_OF_MONTH, 1); add(PersianCalendar.MONTH, delta) }
     "%04d/%02d".format(pc.get(PersianCalendar.YEAR), pc.get(PersianCalendar.MONTH) + 1)
 } catch (_: Exception) { month }
 private fun jalaliMonthGrid(month: String): List<Int?> = try {
-    val p = month.split("/").map { it.toInt() }
+    val p = Regex("/").split(month).map { it.toInt() }
     val pc = PersianCalendar().apply { clear(); set(PersianCalendar.YEAR, p[0]); set(PersianCalendar.MONTH, p[1] - 1); set(PersianCalendar.DAY_OF_MONTH, 1) }
     val offset = pc.get(PersianCalendar.DAY_OF_WEEK) % 7 // Saturday is the first column.
     val count = pc.getActualMaximum(PersianCalendar.DAY_OF_MONTH)
