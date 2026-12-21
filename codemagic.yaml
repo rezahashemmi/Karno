@@ -1,0 +1,29 @@
+workflows:
+  karno-android-debug:
+    name: Karno Android APK (Debug)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      java: 17
+    scripts:
+      - name: Fetch embedded Vazirmatn font family
+        script: |
+          set -e
+          FONT_DIR="app/src/main/res/font"
+          mkdir -p "$FONT_DIR" app/src/main/res/raw
+          BASE="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/ttf"
+          curl -fL --retry 3 "$BASE/Vazirmatn-Regular.ttf" -o "$FONT_DIR/vazirmatn_regular.ttf"
+          curl -fL --retry 3 "$BASE/Vazirmatn-Medium.ttf" -o "$FONT_DIR/vazirmatn_medium.ttf"
+          curl -fL --retry 3 "$BASE/Vazirmatn-SemiBold.ttf" -o "$FONT_DIR/vazirmatn_semibold.ttf"
+          curl -fL --retry 3 "$BASE/Vazirmatn-Bold.ttf" -o "$FONT_DIR/vazirmatn_bold.ttf"
+          curl -fL --retry 3 "https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/OFL.txt" -o app/src/main/res/raw/vazirmatn_ofl.txt
+          test -s "$FONT_DIR/vazirmatn_regular.ttf"
+          test -s "$FONT_DIR/vazirmatn_medium.ttf"
+          test -s "$FONT_DIR/vazirmatn_semibold.ttf"
+          test -s "$FONT_DIR/vazirmatn_bold.ttf"
+      - name: Build installable debug APK
+        script: |
+          gradle --no-daemon assembleDebug
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
+      - app/build/outputs/apk/debug/output-metadata.json
